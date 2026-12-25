@@ -138,14 +138,10 @@ function isValidEmail(email) {
     return re.test(email);
 }
 
+// Only looks at the fields. Checking them again from here made the two call each other forever.
 function updateButtonState() {
-    const isFormValid =
-        validateUsername() &&
-        validateEmail() &&
-        validatePassword() &&
-        validateConfirmPassword();
-
-    button.disabled = !isFormValid;
+    const fields = [...document.querySelectorAll('.form-control')];
+    button.disabled = !fields.every(field => field.classList.contains('success'));
 }
 
 form.addEventListener('submit', function (e) {
