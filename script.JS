@@ -6,6 +6,7 @@ const confirmPassword = document.getElementById('confirmPassword');
 const button = form.querySelector('button');
 
 const strengthText = document.createElement('small');
+strengthText.className = 'strength';
 password.parentElement.appendChild(strengthText);
 
 document.querySelectorAll('.form-control').forEach(control => {

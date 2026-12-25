@@ -1,3 +1,7 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
     background: #f4f4f4;
@@ -14,7 +18,7 @@ body {
 .icon {
     position: absolute;
     right: 10px;
-    top: 35px;
+    top: 26px;
     font-size: 16px;
 }
 
@@ -23,7 +27,7 @@ h2 {
 }
 
 .form-control {
-    margin-bottom: 15px;
+    margin-bottom: 24px;
     position: relative;
 }
 
@@ -54,6 +58,15 @@ h2 {
     visibility: visible;
 }
 
+/* next to the label, so it never covers the error text */
+.form-control .strength {
+    visibility: visible;
+    top: 2px;
+    right: 0;
+    bottom: auto;
+    left: auto;
+}
+
 button {
     width: 100%;
     padding: 10px;
@@ -62,4 +75,9 @@ button {
     border: none;
     border-radius: 4px;
     cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
